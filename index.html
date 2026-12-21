@@ -90,6 +90,23 @@ nav.bn button.mid span{width:62px;height:62px;border-radius:50%;margin:-34px aut
 .kb ul{list-style:none;padding:0;margin:0}.kb li{padding:6px 0;border-top:1px solid var(--line);font-size:15px}.kb li b{display:block;font:600 12px system-ui;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .kp{text-align:center;margin-top:10px;color:var(--red);font-style:italic}
 .dw{width:36px;height:36px;flex:none;object-fit:contain}
+.lh{text-align:center;background:linear-gradient(160deg,#0b3558,#12507f);color:#f6e7a6;border-radius:18px;padding:18px 14px;border:1px solid var(--gold);margin-bottom:12px}
+.lh h2{margin:4px 0;font:500 26px Georgia,serif;color:#fff}.lt1{font-size:20px;color:#f0c566}.ls{font-size:13px;opacity:.9}
+.lg{display:flex;gap:14px;justify-content:center;font-size:13px;color:var(--mute);margin-bottom:10px}.lg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+i.g,tr.g td:first-child{--c:#2e8b57}i.n,tr.n td:first-child{--c:#c8921a}i.b,tr.b td:first-child{--c:#b23a30}.lg i{background:var(--c)}
+.ltw{border:1px solid var(--gold);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 3px 12px #0002;margin-bottom:12px}
+table.lt{width:100%;border-collapse:collapse}.lt th{background:#0b3558;color:#f0c566;font:600 13px system-ui;padding:9px 8px;text-align:left}.lt th small{font-weight:400;color:#cfe0ee}
+.lt td{padding:9px 8px;border-top:1px solid var(--line);font-size:14px;vertical-align:middle}.lt tr:nth-child(even) td{background:color-mix(in srgb,var(--gold) 7%,transparent)}
+.lt td:first-child{width:58px;text-align:center;border-left:4px solid var(--c);line-height:1.15}.lt td:first-child b{display:block;font-size:19px;color:var(--red);font-weight:500}.lt td:first-child span{font-size:12px;color:var(--mute)}
+.lt td.bo{font-size:23px;line-height:1.5;color:var(--ink);width:38%}
+.lt tr.now td{background:#f6dd5c!important;color:#3b2418}.lt tr.now td.bo,.lt tr.now b{color:#3b2418}
+.back{margin:0 0 10px}.lcard{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border-color:var(--gold);margin-top:12px}.lcard i{font-style:normal;font-size:28px}.lcard small{display:block;color:var(--mute)}
+.gr{position:relative;margin:4px 0 12px;padding-left:4px}.gr:before{content:"";position:absolute;left:25px;top:20px;bottom:20px;width:3px;background:linear-gradient(#e0b04a,#b8860b);border-radius:2px}
+.gn{display:flex;gap:14px;align-items:stretch;margin-bottom:12px;position:relative}
+.gb{flex:none;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f8e08e,#b8860b);border:2px solid #0b3558;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px #0003;z-index:1}.gb b{font:600 18px Georgia,serif;color:#0b3558}
+.gc{flex:1;background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:10px 14px;box-shadow:0 2px 8px #0002}
+.gc h3{margin:0;color:var(--red);font:500 20px Georgia,serif;text-transform:none;letter-spacing:0}.gt{font-size:22px;color:var(--gold);line-height:1.5}.gc p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.gn.cur .gc{border:2px solid var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card))}.gn.cur .gb{width:48px;height:48px;margin:-2px 0 0 -2px}
 </style></head><body><div id="top"></div><main>
 
 <nav class="bn"></nav><div id="v"></div>
@@ -962,7 +979,7 @@ const AS=['May all beings have happiness and the causes of happiness.','May all 
 const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const ord=n=>n+(['th','st','nd','rd'][(n%100>10&&n%100<14)?0:n%10<4?n%10:0]);
 function topbar(){const m=(tab==0&&sub==1)?view:sel;
- return `<div class="tb"><div class="tt">${tab==0?f(m,{month:'short',year:'numeric'}):N[tab][1]}</div></div>`}
+ return `<div class="tb"><div class="tt">${tab==0?f(m,{month:'short',year:'numeric'}):tab==5?'30 Lunar Days':tab==6?'Golden Rosary':tab==7?'The Karmapas':N[tab][1]}</div></div>`}
 function cm(m){return `<div class="cm"><button data-m="-1" aria-label="Previous month">‹</button><div><strong>${f(view,{month:'long',year:'numeric'})}</strong><span>བོད་ཟླ་ ${[...m.ms].map(tn).join(' · ')}</span></div><button data-m="1" aria-label="Next month">›</button></div>`}
 function monthData(){let c='',ms=new Set(),evs=[],prs=[],seen=new Set();
  for(let k=1;;k++){const d=new Date(view.getFullYear(),view.getMonth(),k);if(d.getMonth()!=view.getMonth())break;const i=info(d);ms.add(i.t.month);
@@ -990,10 +1007,23 @@ function dayView(d){const i=info(d),t=i.t,y=t.yearObj||{},tod=+d==+now,ev=[...i.
  <div class="ob">${ev.length?ev.map(x=>`<div>${x}</div>`).join(''):'A quiet day for practice'}</div>${i.p[0]?`<div class="mt">📿 ${i.p[0][2]}</div>`:''}
  <div class="qt"><span class="qm">“</span><div><p>${AS[(d.getDate()+d.getMonth())%4]}</p><em>~ The Four Immeasurables ~</em></div></div>
  <h3>Share today</h3><div class="card"><textarea id="tx">${post(d,i)}</textarea><button id="cp">📋 Copy post</button></div>`}
+const LD=[[1, "ཚེ་ཐུང་།", "Short lifespan", "b"], [2, "ནད་མང་།", "Many illnesses", "b"], [3, "ཕྱུག་པོ་འོང་།", "Will become wealthy", "g"], [4, "མདངས་དང་ལྡན།", "Possessing radiance / healthy complexion", "g"], [5, "ནོར་འཕེལ།", "Increase in wealth", "g"], [6, "ཁ་མཆུ་འོང་།", "Disputes or lawsuits will arise", "b"], [7, "མདངས་ཡལ།", "Loss of radiance / fading complexion", "b"], [8, "ཚེ་རིང་།", "Long lifespan", "g"], [9, "ན་ཆུང་དང་འཕྲད།", "Will meet a young woman / youth", "n"], [10, "དབང་ཐང་ཆེ།", "Great power, authority, or good fortune", "g"], [11, "དབང་པོ་རྣོ།", "Sharp senses / keen intellect", "g"], [12, "སྲོག་ལ་ཉེན།", "Danger to life", "b"], [13, "ཀུན་ལ་བཟང་།", "Auspicious / good for everything", "g"], [14, "ཕྱུག་པོ་འོང་།", "Will become wealthy", "g"], [15, "བཀྲ་ཤིས།", "Auspiciousness / good fortune", "g"], [16, "སྐོམ་འོང་།", "Thirst will arise", "b"], [17, "ཤ་རྩི་སྔོ།", "Bluish or pale skin complexion", "n"], [18, "ནོར་གཉེར།", "Acquiring or managing wealth", "n"], [19, "བཟང་པོ་དང་འཕྲད།", "Will meet a good or noble person", "g"], [20, "ལྟོག་སྐོམ་འོང་།", "Hunger and thirst will arise", "b"], [21, "ནད་འོང་།", "Illness will arise", "b"], [22, "ཟས་སྐོམ་རྙེད།", "Will find food and drink", "g"], [23, "ཟང་པོ་འོང་།", "Good things will come", "g"], [24, "མིག་ན།", "Eye pain or eye disease", "b"], [25, "རིམས་འོང་།", "Contagious disease / fever will arise", "b"], [26, "རྟགས་ཏུ་སྐྱིད།", "Lasting happiness", "g"], [27, "དགེ་བ་འཕེལ།", "Increase in virtue / merit", "g"], [28, "འཐབ་མོ་འོང་།", "Fighting or quarrels will arise", "b"], [29, "བླ་འཁྱམ།", "Wandering of the la (vital spirit / soul)", "b"], [30, "གཤིན་དང་ཕྲད།", "Encounter with death / the deceased", "b"]];
+function lunar(){const t=info(sel).t.date;
+ return `<div class="lh"><div class="lt1">☾ ཚེས་གྲངས་སུམ་ཅུ།</div><h2>The 30 Lunar Days</h2><div class="ls">ཚེས (tshes) · Tibetan astrological meanings and predictions</div></div>
+ <div class="lg"><span><i class="g"></i>Favourable</span><span><i class="n"></i>Neutral</span><span><i class="b"></i>Unfavourable</span></div>
+ <div class="ltw"><table class="lt"><thead><tr><th>Day<br><small>ཚེས</small></th><th>Tibetan<br><small>འཇུག་ལྟོག</small></th><th>Meaning<br><small>Outcome / effect</small></th></tr></thead><tbody>
+ ${LD.map(r=>`<tr class="${r[3]}${r[0]==t?' now':''}"><td><b>${tn(r[0])}</b><span>${r[0]}</span></td><td class="bo">${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
+ <p class="mute">The highlighted row is the Tibetan day of the date you are viewing. These are traditional astrological indications, not guarantees. Favourable, neutral and unfavourable colours are a simple guide.</p>`}
+const GR=[['Vajradhara','རྡོ་རྗེ་འཆང་།','The primordial buddha, source of the lineage'],['Tilopa','ཏི་ལོ་པ།','Indian mahasiddha'],['Naropa','ནཱ་རོ་པ།','Disciple of Tilopa'],['Marpa Lotsawa','མར་པ་ལོ་ཙཱ་བ།','The great translator who brought the teachings to Tibet'],['Milarepa','རྗེ་བཙུན་མི་ལ་རས་པ།','The yogi of the snow mountains'],['Gampopa','སྒམ་པོ་པ།','Founder of the monastic Dagpo Kagyu tradition']];
+function rosary(){return `<div class="lh"><div class="lt1">🪷 གསེར་ཕྲེང་།</div><h2>The Golden Rosary</h2><div class="ls">The lineage of the Kagyu masters</div></div>
+ <div class="gr">${GR.map((x,n)=>`<div class="gn"><div class="gb"><b>${n+1}</b></div><div class="gc"><h3>${x[0]}</h3><div class="gt">${x[1]}</div><p>${x[2]}</p></div></div>`).join('')}</div>
+ <p class="mute">The Gyalwang Karmapas are listed on the More page.</p>`}
+function karmapas(){return `<div class="lh"><div class="lt1">🪷 རྒྱལ་དབང་ཀརྨ་པ།</div><h2>The Gyalwang Karmapas</h2><div class="ls">The line of the Karmapas, heads of the Karma Kagyu lineage</div></div>
+ <div class="gr">${K.map((x,n)=>`<div class="gn${n==16?' cur':''}"><div class="gb"><b>${n+1}</b></div><div class="gc"><h3>${x[0]}</h3><p>${x[1]}</p></div></div>`).join('')}</div>`}
 function practice(){const nx={},d=new Date(now);for(let k=0;k<40;k++,d.setDate(d.getDate()+1))for(const p of info(d).p)if(!(p[0] in nx))nx[p[0]]={d:new Date(d),k};
  return `<h3>Monthly practice days</h3>`+Object.entries(P).map(([day,p])=>{const n=nx[p[0]];return `<div class="card row"><i>${p[1]}</i><div><b>${p[0]}</b><small>Tibetan day ${tn(day)} (${day}) of every month</small><small>📿 ${p[2]}</small>${n?`<small>Next: ${f(n.d,{day:'numeric',month:'long'})}</small>`:''}</div><em>${n?(n.k?'in '+n.k+' days':'Today'):''}</em></div>`}).join('')+`<p class="mute c">Karmapa Khyenno 🙏</p>`}
 function draw(){document.getElementById('top').innerHTML=topbar();
- nav.innerHTML=N.map((x,n)=>`<button data-t="${n}" class="${n==tab?'on':''}${n==2?' mid':''}"><span>${x[0]}</span>${x[1]}</button>`).join('');let h='';
+ nav.innerHTML=N.map((x,n)=>`<button data-t="${n}" class="${n==tab||(n==4&&tab>=5)?'on':''}${n==2?' mid':''}"><span>${x[0]}</span>${x[1]}</button>`).join('');let h='';
  if(tab==0)h=`<div class="sp">${SUBS.map((x,n)=>`<button data-u="${n}" class="${n==sub?'on':''}">${x}</button>`).join('')}</div>`+(sub==0?dayView(sel):sub==1?monthView():impView());
  if(tab==1)h='<h3>Next 12 months</h3>'+rows(upcoming());
  if(tab==2)h=practice();
@@ -1001,7 +1031,10 @@ function draw(){document.getElementById('top').innerHTML=topbar();
   <h3>Official websites</h3><div class="card"><a class="btn" target="_blank" rel="noopener" href="https://www.kibi-edu.org/">🌐 kibi-edu.org · Karmapa International Buddhist Institute</a><br><a class="btn" target="_blank" rel="noopener" href="https://www.karmapa.org/">🌐 karmapa.org · H.H. the 17th Karmapa Thaye Dorje</a></div>
   <h3>My library</h3><div class="card"><input id="lt" placeholder="Title, e.g. Morning prayer" maxlength="80"><input id="ll" placeholder="Link (optional), https://…" inputmode="url"><button data-add="1" style="width:100%">➕ Add to my library</button>
   ${lib.map((x,i)=>`<div class="lr"><div>${x.l?`<a target="_blank" rel="noopener" href="${esc(x.l)}">${esc(x.t)}</a>`:`<b>${esc(x.t)}</b>`}</div><button data-del="${i}" aria-label="Remove">✕</button></div>`).join('')||'<p class="mute">Your saved prayers, teachings and links will appear here. They stay on this phone.</p>'}</div>`;
- if(tab==4)h=`<div class="card"><div class="big">The Golden Rosary</div><p>${L.join('<br>↓<br>')}</p></div><div class="card"><div class="big">The Gyalwang Karmapas</div><ol>${K.map((x,n)=>`<li value="${Math.min(n+1,17)}"><b>${x[0]}</b> <span class="mute">${x[1]}</span></li>`).join('')}</ol></div>
+ if(tab==7)h='<button class="back" data-t="4">‹ Back</button>'+karmapas();
+ if(tab==6)h='<button class="back" data-t="4">‹ Back</button>'+rosary();
+ if(tab==5)h='<button class="back" data-t="4">‹ Back</button>'+lunar();
+ if(tab==4)h=`<button class="card lcard" data-t="5"><i>☾</i><div><b>The 30 Lunar Days (ཚེས)</b><small>Tibetan astrological meanings and predictions</small></div></button><button class="card lcard" data-t="6"><i>🪷</i><div><b>The Golden Rosary</b><small>The lineage of the Kagyu masters</small></div></button><button class="card lcard" data-t="7"><i>🪷</i><div><b>The Gyalwang Karmapas</b><small>The 17 Karmapas of the Karma Kagyu lineage</small></div></button>
   <div class="card"><div class="big">About the dates</div><p class="mute">Dates are calculated in the Phugpa system (with repeated months, anniversaries are placed in the later one). The Karma Kagyu Tsurphu calendar and the Bhutanese calendar can differ by a day or sometimes a month. Please confirm with your monastery before announcing a puja.</p></div>`;
  v.innerHTML=h}
 document.addEventListener('click',e=>{if(e.target.id=='pk'){try{e.target.showPicker()}catch{}return}
