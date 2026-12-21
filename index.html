@@ -948,7 +948,7 @@ const AS=['May all beings have happiness and the causes of happiness.','May all 
 const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const ord=n=>n+(['th','st','nd','rd'][(n%100>10&&n%100<14)?0:n%10<4?n%10:0]);
 function topbar(){const m=(tab==0&&sub==1)?view:sel;
- return `<div class="tb">${tab==0?`<label class="sd">Select day<input type="date" id="pk" value="${ymd(sel)}"></label>`:''}<div class="tt">${tab==0?f(m,{month:'short',year:'numeric'}):N[tab][1]}</div></div>`}
+ return `<div class="tb"><div class="tt">${tab==0?f(m,{month:'short',year:'numeric'}):N[tab][1]}</div></div>`}
 function cm(m){return `<div class="cm"><button data-m="-1" aria-label="Previous month">‹</button><div><strong>${f(view,{month:'long',year:'numeric'})}</strong><span>བོད་ཟླ་ ${[...m.ms].map(tn).join(' · ')}</span></div><button data-m="1" aria-label="Next month">›</button></div>`}
 function monthData(){let c='',ms=new Set(),evs=[],prs=[],seen=new Set();
  for(let k=1;;k++){const d=new Date(view.getFullYear(),view.getMonth(),k);if(d.getMonth()!=view.getMonth())break;const i=info(d);ms.add(i.t.month);
