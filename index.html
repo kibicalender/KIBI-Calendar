@@ -47,7 +47,7 @@ a.btn{display:inline-block;color:var(--red);font-size:14px;margin-top:4px}
 .dc{position:relative;min-height:72px;background:#fff;border-radius:8px;cursor:pointer;border:2px solid transparent}
 .dc b{position:absolute;left:4px;top:1px;font-weight:400;font-size:20px}
 .dc span{position:absolute;right:5px;bottom:2px;font-size:17px}
-.dc.su{color:#e00}.dc.pr{border-color:#e8a60d}.dc.to{background:#e8c60d;color:#111}
+.dc.su{color:#e00}.dc.pr::before{content:"";position:absolute;right:6px;top:6px;width:9px;height:9px;border-radius:50%;background:#d32020}.dc.to{background:#e8c60d;color:#111}
 .dc.sel{border-color:#5a1212}.dc.to::after{content:"TODAY";position:absolute;left:0;right:0;top:32px;text-align:center;font-size:8px}
 .cl{display:flex;flex-wrap:wrap;gap:8px 16px;padding:10px 12px 14px;font-size:12px}
 .cl i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:5px;background:#fff;border:2px solid #999}
@@ -989,7 +989,7 @@ function monthData(){let c='',ms=new Set(),evs=[],prs=[],seen=new Set();
  return{c,ms,evs,prs}}
 function monthView(){const m=monthData(),W=[['ཉི་མ','SUN'],['ཟླ་བ','MON'],['མིག་དམར','TUE'],['ལྷག་པ','WED'],['ཕུར་བུ','THU'],['པ་སངས','FRI'],['སྤེན་པ','SAT']];
  return `<div class="cal">${cm(m)}<div class="cw">${W.map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div><div class="cg">${'<i></i>'.repeat(view.getDay())}${m.c}</div>
- <div class="cl"><span><i></i>Regular</span><span><i style="background:#e8c60d;border-color:#e8c60d"></i>Today</span><span><i style="border-color:#e8a60d"></i>Practice day</span></div></div>
+ <div class="cl"><span><i></i>Regular</span><span><i style="background:#e8c60d;border-color:#e8c60d"></i>Today</span><span><i style="border-color:transparent;background:radial-gradient(circle,#d32020 0 4px,transparent 5px)"></i>Practice day</span></div></div>
  <h3>This month</h3>${m.evs.join('')||'<p class="mute">No sacred days listed.</p>'}`}
 function impView(){const m=monthData();return `<div class="cal">${cm(m)}</div><h3>Sacred days and events</h3>${m.evs.join('')||'<p class="mute">None listed this month.</p>'}<h3>Practice days</h3>${m.prs.join('')||'<p class="mute">None this month.</p>'}`}
 function moonSvg(n){const th=(n-0.5)/30*360,ph=th<=180?th:360-th,r=58,c=75,rx=r*Math.abs(Math.cos(ph*Math.PI/180)),gib=ph>90,wax=th<=180;
